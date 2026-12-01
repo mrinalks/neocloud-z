@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoCloud Z Token Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant, confident product rate card for buyers of AI capacity
+   IDEA a printed factory rate card: workloads in, models matched, price per million tokens out
+   PICTURE a Z built from streams of tokens leaving the factory, on a deep pine band
+   COLOUR bone ground, pine band, chartreuse spark (Nebius-like), sage support; no orange, purple or blue
+   TYPE Manrope 800 display + Inter text
+   LAYOUT pine band with name and token Z; six workload cards in a 2x3 grid; DIY comparison and fine print low */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f4ef,#0b1210);
+--ink:light-dark(#10201b,#e8eee9);
+--muted:light-dark(#56635d,#9fb0a8);
+--card:light-dark(#ffffff,#111b18);
+--line:light-dark(#dcdad1,#24312d);
+--chip:light-dark(#eef1ea,#18241f);
+--pine:#0f2b24;--pine2:#174036;--lime:#cdeb5e;--sage:#8fb8a3;--stone:#e7e4da}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.hero{background:var(--pine);color:#eef3ee}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,52px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sage)}
+.brand b{color:#eef3ee;font-weight:600}
+.hero h1{font-size:clamp(48px,8vw,92px);line-height:.95;font-weight:800;margin:14px 0 14px}
+.hero h1 span{color:var(--lime)}
+.lede{font-size:clamp(17px,1.8vw,20px);line-height:1.45;max-width:30em;color:#d8e3dc;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.facts span{border:1px solid #2f5a4d;border-radius:999px;padding:5px 12px;font-size:14px;color:#d8e3dc;white-space:nowrap}
+.facts code{font:inherit;color:var(--lime)}
+.zfig{position:relative;aspect-ratio:1.15}
+.zfig svg{position:absolute;inset:0;width:100%;height:100%}
+.menu{padding-block:clamp(28px,4vw,48px)}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:20px}
+.mhead h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05}
+.mhead p{margin:0;color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pine2);margin-right:6px;vertical-align:1px}
+.dot.soon{background:transparent;border:1.5px solid var(--sage)}
+:root[data-theme=dark] .dot{background:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dot:not(.soon){background:var(--lime)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 14px;display:flex;flex-direction:column}
+.ch{display:flex;gap:14px;align-items:flex-start}
+.ico{flex:none;width:44px;height:44px;border-radius:11px;background:var(--pine);display:grid;place-items:center}
+.ico svg{width:26px;height:26px;fill:none;stroke:var(--lime);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:21px;line-height:1.15}
+.card .who{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.chips span{background:var(--chip);border-radius:6px;padding:3px 9px;font-size:13px;white-space:nowrap}
+.chips i{font-style:normal;color:var(--muted);font-size:13px;align-self:center;margin-right:2px}
+.models{list-style:none;margin:auto 0 0;padding:0}
+.models li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.mn{font-weight:600;font-size:16px}
+.og{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--muted);vertical-align:2px}
+.role{grid-column:1;font-size:13px;color:var(--muted);line-height:1.35}
+.pr{grid-row:1/3;grid-column:2;text-align:right;font-family:Manrope,Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.pr b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.pr small{font-size:13px;color:var(--muted);font-family:Inter,sans-serif}
+.lower{background:var(--stone);color:#10201b;padding-block:clamp(24px,3.5vw,40px)}
+:root[data-theme=dark] .lower{background:#121d1a;color:#e8eee9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lower{background:#121d1a;color:#e8eee9}}
+.lower .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.3fr);gap:24px;align-items:start}
+.stat .n{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.stat .n sup{font-size:.4em;vertical-align:1.2em;margin-left:2px;color:var(--sage)}
+.stat p{margin:8px 0 0;font-size:15px;line-height:1.4;max-width:17em}
+.cta h3{font-size:22px;line-height:1.15;margin-bottom:6px}
+.cta p{margin:0;font-size:15px;line-height:1.45}
+.fine{padding-block:18px 28px;font-size:13px;line-height:1.5;color:var(--muted)}
+.fine p{margin:0 0 7px;max-width:none}
+.fine b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.lower .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{grid-column:1/-1}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.zfig{aspect-ratio:2.4;order:-1;margin-bottom:-8px}}
+@media(max-width:480px){.lower .wrap{grid-template-columns:minmax(0,1fr)}.card{padding:16px 16px 10px}.pr b{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.flow{animation:drift 7s linear infinite}@keyframes drift{to{stroke-dashoffset:-120}}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="brand"><b>Neocloudz</b> AI Token Factory by DigiPower X</div>
+   <h1>NeoCloud <span>Z</span></h1>
+   <p class="lede">Twelve leading open models, matched to the work you actually run, on compute we own from the power plant to the GPU. Pay per million tokens. No idle hours.</p>
+   <div class="facts"><span>One OpenAI-compatible API</span><span><code>model: auto</code> routing</span><span>US data centers</span><span>Zero-data-retention option</span></div>
+  </div>
+  <div class="zfig" aria-hidden="true"><svg id="z"></svg></div>
+ </div>
+</header>
+
+<main class="menu wrap">
+ <div class="mhead">
+  <h2>Pick your workload. We bring the model.</h2>
+  <div class="legend"><p>USD per 1M tokens, input / output</p><p><span class="dot"></span>At launch</p><p><span class="dot soon"></span>Rolling out H1 2027</p></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</main>
+
+<section class="lower">
+ <div class="wrap">
+  <div class="stat"><div class="n">72%<sup>†</sup></div><p>lower monthly cost than renting a GPU node 24/7 to self-host, on our reference chat workload</p></div>
+  <div class="stat"><div class="n">4.8×<sup>‡</sup></div><p>output tokens per GPU versus a single self-hosted 8-GPU instance of the same model</p></div>
+  <div class="cta"><h3>Run a pilot on your own traffic</h3><p>Send us a week of prompts. We replay them on NeoCloud Z and show your measured cost and throughput against your current setup, model by model. Ask your DigiPower X account team.</p></div>
+ </div>
+</section>
+
+<footer class="fine wrap">
+ <p><b>Prices.</b> USD per 1 million tokens, standard on-demand serverless, effective December 2026 and subject to change. Speech to text is billed per audio hour. Image, video and audio inputs are billed as input tokens after the model's encoder. Origin tags show where model weights were developed: US, EU, CA or CN. Batch and committed-volume pricing on request.</p>
+ <p><b>† 72% lower</b> is modelled on one reference workload, not a customer average: 9B input and 3B output tokens a month on DeepSeek V4.1 Flash at NeoCloud Z list price ($5,250) against one 8×H200 node rented around the clock at $3.20 per GPU-hour, a typical US on-demand rate listed by GPU Economy on Dec 1, 2026 ($18,688 for 730 hours). Engineering, storage and egress are excluded on both sides. Savings shrink as utilization rises: at this input/output mix, a self-run node costs less only once it sustains about 4,000 output tokens per second, 24/7 (about 10.7B output tokens a month). For that profile, ask about reserved capacity.</p>
+ <p><b>‡ 4.8×</b> compares NVIDIA-published runs of DeepSeek-V4-Pro at concurrency 64: 1,599 output tokens/s per GPU on B300 with disaggregated prefill and decode (Dynamo + SGLang, FP4, speculative decoding, 8K/1K) against 329 tokens/s per GPU on a single 8×H200 node (SGLang, FP4, 1K/1K). NeoCloud Z uses these serving techniques on DigiPower X B300 capacity; NeoCloud Z measured figures will replace this reference after B300 burn-in. Throughput, latency and availability figures are service objectives, not guarantees, unless written into your order form.</p>
+</footer>
+
+<script>
+{
+const W=[
+ {t:"Documents and knowledge work",w:"Contracts, claims, invoices, research, back office",ic:"doc",in:["PDF pages","Scans and photos","Tables and forms","Long text"],m:[
+  ["Qwen3.5 122B-A10B","CN","Reads charts, tables and handwriting across long files",.30,2.40,1],
+  ["Granite Vision 4.1 4B","US","Fast field extraction from forms and receipts",.05,.20,1]]},
+ {t:"Regulated and clinical",w:"Healthcare, financial services, insurance, public sector",ic:"shield",in:["Clinical and case notes","Policies","Forms","Text"],m:[
+  ["Nemotron 3 Ultra","US","US-origin open reasoning model with published training data",.55,2.30,0],
+  ["Mistral Small 4","EU","EU-origin, Apache 2.0, image and text",.15,.60,1]]},
+ {t:"Chat and customer support",w:"Help desks, assistants, contact centers",ic:"chat",in:["Chat and email","Tickets","Knowledge base","Call transcripts"],m:[
+  ["DeepSeek V4.1 Flash","CN","Most-used open model by tokens; strong tool use",.25,1.00,0],
+  ["GLM-5.3 Flash","CN","Lowest cost per conversation for high volume",.13,.45,0]]},
+ {t:"Math, science and code",w:"Engineering teams, analytics, research labs",ic:"code",in:["Code and repos","Notebooks","Equations","Papers"],m:[
+  ["GLM-5.3","CN","Frontier-class open model for coding and multi-step reasoning",1.10,3.80,1],
+  ["Nemotron 3 Ultra","US","Long-chain math and science reasoning, US-origin",.55,2.30,0]]},
+ {t:"E-commerce and agentic platforms",w:"Retail, marketplaces, enterprise agents and workflows",ic:"cart",in:["Catalogs","Product photos","Tool calls and JSON","Search queries"],m:[
+  ["DeepSeek V4.1 Flash","CN","Agents that call your APIs and return structured output",.25,1.00,0],
+  ["Gemma 4 31B","US","Product images, tagging and listings at low cost",.13,.40,1],
+  ["Qwen3-Embedding-8B","CN","Semantic search and recommendations (input only)",.02,null,1]]},
+ {t:"Robotics, audio, video and multimodal reasoning",w:"Physical AI, inspection, media, voice products",ic:"bot",in:["Camera video","Audio","Images","Sensor and action JSON"],m:[
+  ["Cosmos 3 Super 64B","US","Watches video and sound, reasons about the scene, plans the next action",.45,2.20,1],
+  ["Cosmos 3 Nano 16B","US","Low-latency omnimodal model for fleets and edge loops",.12,.60,1],
+  ["Cohere Transcribe 2B","CA","Top open speech-to-text model on the Open ASR leaderboard","hr",.15,1]]}
+];
+const I={
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ shield:'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ chat:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+ cart:'<path d="M3 4h3l2.4 10.5h10L21 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+ bot:'<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 12v3M22 12v3"/>'};
+const f=v=>'$'+(v<.1?v.toFixed(2):v.toFixed(2));
+const price=r=>r[3]==="hr"?`<b>${f(r[4])}</b><small>per audio hour</small>`:r[4]==null?`<b>${f(r[3])}</b><small>input</small>`:`<b>${f(r[3])} / ${f(r[4])}</b><small>in / out</small>`;
+document.getElementById('grid').innerHTML=W.map(w=>`<article class="card">
+ <div class="ch"><div class="ico"><svg viewBox="0 0 24 24">${I[w.ic]}</svg></div><div><h3>${w.t}</h3><p class="who">${w.w}</p></div></div>
+ <div class="chips"><i>You send</i>${w.in.map(x=>`<span>${x}</span>`).join('')}</div>
+ <ul class="models">${w.m.map(r=>`<li><div class="mn"><span class="dot${(r[3]==="hr"?r[5]:r[5])?' soon':''}"></span>${r[0]}<span class="og">${r[1]}</span></div><div class="pr">${price(r)}</div><div class="role">${r[2]}</div></li>`).join('')}</ul>
+</article>`).join('');
+
+const s=document.getElementById('z');
+const draw=()=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd||!H)return;
+ const m=Math.min(Wd,H)*.12,x0=(Wd-Math.min(Wd*.9,H*1.25))/2+m*.4,x1=Wd-x0,y0=m,y1=H-m;
+ const pts=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]];
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ let out='';const cols=['#cdeb5e','#8fb8a3','#2f5a4d','#eef3ee'];
+ const lanes=5,gap=Math.max(6,(y1-y0)*.035);
+ for(let seg=0;seg<3;seg++){const [a,b]=[pts[seg],pts[seg+1]];
+  const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  for(let l=0;l<lanes;l++){const off=(l-(lanes-1)/2)*gap;let t=0;
+   while(t<L){const w=Math.max(6,gap*(1.2+rnd()*2.4));if(t+w>L)break;
+    const cx=a[0]+ux*(t+w/2)+nx*off,cy=a[1]+uy*(t+w/2)+ny*off,ang=Math.atan2(dy,dx)*180/Math.PI;
+    const c=rnd()<.16?cols[0]:rnd()<.5?cols[1]:rnd()<.7?cols[2]:cols[3];
+    out+=`<rect x="${(cx-w/2).toFixed(1)}" y="${(cy-gap*.32).toFixed(1)}" width="${w.toFixed(1)}" height="${(gap*.64).toFixed(1)}" rx="${(gap*.32).toFixed(1)}" fill="${c}" opacity="${c===cols[3]?.55:1}" transform="rotate(${ang.toFixed(2)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+    t+=w+gap*(.35+rnd()*.9)}}}
+ const d=`M${x0},${y0} L${x1},${y0} L${x0},${y1} L${x1},${y1}`;
+ s.innerHTML=`<path class="flow" d="${d}" fill="none" stroke="#cdeb5e" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2 10" transform="translate(0 ${gap*3.4})"/>${out}`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
